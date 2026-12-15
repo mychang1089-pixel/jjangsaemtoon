@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>짱샘툰</title>
+<meta name="application-name" content="짱샘툰">
+<meta name="author" content="한국AI융합교육연구소 장지혜 대표">
+<meta name="apple-mobile-web-app-title" content="짱샘툰">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="pro.css">
+</head>
+<body class="homepage">
+<script>
+const proApp=true;
+if(proApp){
+ document.documentElement.classList.add('proApp');
+ document.title='짱샘툰 PRO';
+ document.querySelectorAll('meta[name="application-name"],meta[name="apple-mobile-web-app-title"]').forEach(m=>m.content=document.title);
+}
+</script>
+<script>if(new URLSearchParams(location.search).has('read')||new URLSearchParams(location.search).has('edition')||new URLSearchParams(location.search).has('work'))document.body.className='';</script>
+<div id="landing">
+ <div class="homeBar"><div class="homeWrap">
+  <a href="?" class="brandHome" aria-label="짱샘툰 홈">짱샘툰</a>
+  <nav aria-label="메인 메뉴">
+   <a href="?" aria-current="page">홈</a>
+   <button data-a="library">내 웹툰</button>
+   <a href="#readShelf">웹툰 읽기</a>
+  </nav>
+  <button data-a="guide" class="guideBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.65 2.65 0 1 1 4.25 2.05c-1.2.85-1.65 1.2-1.65 2.5M12 17v.1"/></svg><span>사용 가이드</span></button>
+ </div></div>
+ <div class="homeWrap homeContent" role="main">
+  <section class="heroArt">
+   <div class="homeDrawing"></div>
+   <div class="heroCopy">
+    <div class="homeLabel" data-i="star">AI 웹툰 스튜디오</div>
+    <h2>나만의 이야기를<br><em>웹툰</em>으로 그려봐요<svg width="42" height="41" viewBox="0 0 42 41" fill="none" aria-hidden="true"><path d="M7 15 9 4m6 15L26 8M20 25l14-3" stroke="#ff92ac" stroke-width="4" stroke-linecap="round"/></svg></h2>
+    <div class="heroActions"><button data-a="fresh" class="pink" data-i="plus">새 웹툰 만들기</button><button data-a="library" data-i="book" class="myBooks">내 웹툰</button></div>
+   </div>
+  </section>
+  <section class="homeChoices" aria-label="바로 시작하기">
+   <button data-a="begin" data-v="0"><i data-i="star"></i><span>AI 추천<small>장르와 소재에 맞는 이야기를 골라요</small></span><b data-i="right"></b></button>
+   <button data-a="begin" data-v="1"><i data-i="pen"></i><span>내 글로 만들기<small>소설이나 줄거리를 직접 넣어요</small></span><b data-i="right"></b></button>
+   <button data-a="import"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6q0-2 2-2h5l2 3h7q2 0 2 2v10q0 1-2 1H5q-2 0-2-2Z"/><path d="m9 14 3-3 3 3m-3-3v6"/></svg></i><span>파일 불러오기<small>저장한 프로젝트를 이어서 작업해요</small></span><b data-i="right"></b></button>
+  </section>
+  <section id="recentHome" hidden>
+   <div class="homeTitle"><h2>이어서 작업하기</h2><button data-a="library">내 웹툰 전체보기 <span data-i="right"></span></button></div>
+   <div id="homeWorks"></div>
+  </section>
+  <section id="readShelf">
+   <div class="homeTitle"><h2>웹툰 읽기</h2><button data-a="allEpisodes" id="homeExpand" aria-expanded="false">전체 회차 <span data-i="down"></span></button></div>
+   <div class="featureTitle"><strong>비가 오면, 너에게</strong><span>로맨스</span><span>12화 완결</span><a href="?edition=rain" data-i="pen">편집기로 열기</a></div>
+   <div id="readCards"></div>
+  </section>
+ </div>
+</div>
+<header>
+ <h1><svg width="41" height="41" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 19Q4 5 21 5T38 20Q38 34 22 34L10 40L11 32Q4 30 4 19" fill="#fc668c"/><path fill="white" d="M21 28Q7 18 14 14Q18 12 21 16Q25 11 29 15Q34 19 21 28"/><path d="M36 0Q37 7 43 7Q37 8 36 14Q35 8 29 7Q35 6 36 0" fill="#ffba51"/></svg>짱샘툰</h1>
+ <button data-a="project" id="project"></button>
+ <button data-a="library" class="books" data-i="book">내 웹툰</button>
+ <div class="space"></div>
+ <button id="save" data-a="save">저장 준비 중</button>
+ <button data-a="pro" class="proEntry" hidden title="웹툰 스튜디오 PRO">PRO</button>
+ <button id="tier" data-a="chat" data-i="star">AI로 만들기</button>
+ <button data-a="preview" class="border" data-i="eye">미리보기</button>
+ <button data-a="download" class="pink" data-i="download">내보내기</button>
+</header>
+<main>
+<aside id="left">
+ <nav id="tabs"></nav>
+ <div class="scroll" id="form"></div>
+ <footer><button class="pink" data-a="build" id="build"></button></footer>
+</aside>
+<section id="center">
+ <div id="tools"></div>
+ <div id="stage" class="scroll"><div id="paper"></div></div>
+</section>
+<aside id="right">
+ <div id="rail"></div>
+ <div class="scroll" id="episodes"></div>
+ <footer><button data-a="addEp" class="border" data-i="plus">회차 추가</button></footer>
+</aside>
+</main>
+<footer class="credits" aria-label="제작 및 저작권">
+ <span><em>by</em> 한국AI융합교육연구소 장지혜 대표</span>
+ <span lang="en">© 2026 All rights reserved.</span>
+</footer>
+<nav id="mobile"><button data-a="left" data-i="tune">설정</button><button data-a="center" data-i="book">원고</button><button data-a="right" data-i="list">회차</button><button data-a="preview" data-i="eye">미리보기</button></nav>
+<input hidden id="styleFile" type="file" accept="image/png,image/jpeg,image/webp">
+<dialog id="proDesk" aria-label="짱샘툰 PRO"></dialog>
+<dialog id="ideaRoom" aria-label="AI 이야기 추천"></dialog>
+<dialog id="castingRoom" aria-label="웹툰 캐릭터 만들기"></dialog>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<script src="art.js"></script>
+<script src="story.js"></script>
+<script src="rain-art.js"></script>
+<script src="rain.js"></script>
+<script src="cast-art.js"></script>
+<script src="casting.js"></script>
+<script src="render.js"></script>
+<script src="library.js"></script>
+<script src="assistant.js"></script>
+<script src="pro.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

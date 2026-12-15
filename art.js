@@ -1,0 +1,1 @@
+const artwork=["art-93b5e5eaa38b.webp","art-4d8af868f5a6.webp","art-5574e391b596.webp"];
